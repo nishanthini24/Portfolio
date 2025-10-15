@@ -41,15 +41,23 @@ Welcome to my personal developer portfolio website! This project showcases my sk
 ## 📂 File Structure
 
 portfolio/
-│
+
 ├── index.html # Main HTML file
+
 ├── style.css # Custom CSS for styling
+
 ├── script.js # JavaScript for typing effect & navigation
+
 ├── profile.jpg # Profile image
+
 ├── tictactoe.png # Project images
+
 ├── courseregistration.jpg
+
 ├── Video_LipReading.png
+
 ├── Nishanthini_A(BTECH IT)-Resume.pdf # Resume
+
 └── README.md # This file
 
 ---
