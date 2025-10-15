@@ -2,24 +2,36 @@ AOS.init({ duration: 1000 });
 
 // Typing effect
 const text = ["Nishanthini", "a Java Developer", "a Web Developer"];
-let i = 0, j = 0, current = "", isDeleting = false;
-const typing = document.getElementById("typing");
+let typing = document.getElementById("typing");
 
-function type() {
-  const word = text[i];
-  current = isDeleting ? word.substring(0, j--) : word.substring(0, j++);
-  typing.textContent = current;
+// Function to type all words once
+function runTypingEffect() {
+  let i = 0, j = 0;
 
-  if (!isDeleting && j === word.length + 1) {
-    isDeleting = true;
-    setTimeout(type, 1000);
-  } else if (isDeleting && j === 0) {
-    isDeleting = false;
-    i = (i + 1) % text.length;
+  function type() {
+    if (i >= text.length) return; // Stop after all words typed
+
+    const word = text[i];
+    typing.textContent = word.substring(0, j++);
+
+    if (j <= word.length) {
+      setTimeout(type, 200); // Typing speed
+    } else {
+      i++;
+      j = 0;
+      setTimeout(type, 500); // Pause before next word
+    }
   }
-  setTimeout(type, isDeleting ? 120 : 200);
+
+  type();
 }
-type();
+
+// ✅ Run on page load
+window.addEventListener("load", runTypingEffect);
+
+// ✅ Run again when Home nav link is clicked
+document.querySelector('.nav-link[href="#main-bg"]').addEventListener('click', runTypingEffect);
+
 
 // Active section highlight
 const sections = document.querySelectorAll("section");
@@ -37,3 +49,4 @@ window.addEventListener("scroll", () => {
     if (link.getAttribute("href").includes(currentSection)) link.classList.add("active");
   });
 });
+
